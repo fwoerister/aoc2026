@@ -1,17 +1,18 @@
 def compute_statistic(puzzle_input: list[str]):
     statistic = {}
 
-    for line in puzzle_input:    
+    for line in puzzle_input:
         number = int(line)
-        
+
         if (number in statistic) == False:
             statistic[number] = 1
         else:
             statistic[number] += 1
-    
+
     return statistic
 
-def get_most_frequent(statistic):    
+
+def get_most_frequent(statistic):
     max_number = 0
     max_freq = 0
 
@@ -33,6 +34,7 @@ def get_top_n(statistic: dict, n: int, next_id_func: function):
 
     ids.reverse()
     return ids
+
 
 file = open("data/day1.txt", "r")
 statistic = compute_statistic(file.readlines())
